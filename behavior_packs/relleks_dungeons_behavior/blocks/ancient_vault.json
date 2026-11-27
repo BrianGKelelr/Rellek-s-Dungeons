@@ -28,6 +28,7 @@
       "relleks_dungeons:vaultComponent": {
         "lootTable" : "chests/ancient_crypt_vault",
         "keyItem" : "minecraft:trial_key",
+        "minDrops" : 3,
         "maxDrops" : 5
       }
     }

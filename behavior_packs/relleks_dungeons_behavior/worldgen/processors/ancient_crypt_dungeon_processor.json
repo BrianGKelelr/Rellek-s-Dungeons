@@ -8,424 +8,434 @@
       {
         "processor_type": "minecraft:rule",
         "rules": [
-          {
-            "input_predicate": {
-              "predicate_type": "minecraft:random_block_match",
-              "block": "minecraft:stone_bricks",
-              "probability": 0.3
+            {
+                "input_predicate": {
+                    "predicate_type": "minecraft:random_block_match",
+                    "block": "minecraft:white_concrete",
+                    "probability": 1
+                },
+                "output_state": {
+                    "name": "relleks_dungeons:ancient_vault"
+                }
             },
-            "output_state": {
-              "name": "minecraft:mossy_stone_bricks"
-            }
-          },
-          {
-            "input_predicate": {
-              "predicate_type": "minecraft:random_block_match",
-              "block": "minecraft:stone_brick_wall",
-              "probability": 0.5
-            },
-            "output_state": {
-              "name": "minecraft:mossy_stone_brick_wall"
-            }
-          },
-          {
-            "input_predicate": {
-              "predicate_type": "minecraft:random_block_match",
-              "block": "minecraft:stone_bricks",
-              "probability": 0.1
-            },
-            "output_state": {
-              "name": "minecraft:cracked_stone_bricks"
-            }
-          },
-          {
-            "input_predicate": {
-              "predicate_type": "minecraft:random_block_match",
-              "block": "minecraft:cobblestone",
-              "probability": 0.4
-            },
-            "output_state": {
-              "name": "minecraft:mossy_cobblestone"
-            }
-          },
-          {
-            "input_predicate": {
-              "predicate_type": "minecraft:random_block_match",
-              "block": "minecraft:polished_andesite",
-              "probability": 0.3
-            },
-            "output_state": {
-              "name": "minecraft:andesite"
-            }
-          },
-          {
-            "input_predicate": {
+            {
+                "input_predicate": {
                 "predicate_type": "minecraft:random_block_match",
-                "block": "minecraft:candle",
+                "block": "minecraft:stone_bricks",
+                "probability": 0.3
+                },
+                "output_state": {
+                "name": "minecraft:mossy_stone_bricks"
+                }
+            },
+            {
+                "input_predicate": {
+                "predicate_type": "minecraft:random_block_match",
+                "block": "minecraft:stone_brick_wall",
+                "probability": 0.5
+                },
+                "output_state": {
+                "name": "minecraft:mossy_stone_brick_wall"
+                }
+            },
+            {
+                "input_predicate": {
+                "predicate_type": "minecraft:random_block_match",
+                "block": "minecraft:stone_bricks",
+                "probability": 0.1
+                },
+                "output_state": {
+                "name": "minecraft:cracked_stone_bricks"
+                }
+            },
+            {
+                "input_predicate": {
+                "predicate_type": "minecraft:random_block_match",
+                "block": "minecraft:cobblestone",
                 "probability": 0.4
+                },
+                "output_state": {
+                "name": "minecraft:mossy_cobblestone"
+                }
             },
-            "output_state": {
+            {
+                "input_predicate": {
+                "predicate_type": "minecraft:random_block_match",
+                "block": "minecraft:polished_andesite",
+                "probability": 0.3
+                },
+                "output_state": {
+                "name": "minecraft:andesite"
+                }
+            },
+            {
+                "input_predicate": {
+                    "predicate_type": "minecraft:random_block_match",
+                    "block": "minecraft:candle",
+                    "probability": 0.4
+                },
+                "output_state": {
+                    "name": "minecraft:air"
+                }
+            },
+            {
+                "input_predicate": {
+                    "predicate_type": "minecraft:random_block_match",
+                    "block": "minecraft:candle",
+                    "probability": 0.1
+                },
+                "output_state": {
+                    "name": "minecraft:flower_pot"
+                }
+            },
+            {
+                "input_predicate": {
+                    "predicate_type": "minecraft:random_block_match",
+                    "block": "minecraft:candle",
+                    "probability": 0.1
+                },
+                "output_state": {
+                    "name": "minecraft:brown_mushroom"
+                }
+            },
+            {
+                "input_predicate": {
+                    "predicate_type": "minecraft:random_block_match",
+                    "block": "minecraft:candle",
+                    "probability": 0.1
+                },
+                "output_state": {
+                    "name": "minecraft:red_mushroom"
+                }
+            },
+            {
+                "input_predicate": {
+                "predicate_type": "minecraft:random_block_match",
+                "block": "minecraft:hanging_roots",
+                "probability": 0.97
+                },
+                "output_state": {
                 "name": "minecraft:air"
-            }
-          },
-          {
-            "input_predicate": {
-                "predicate_type": "minecraft:random_block_match",
-                "block": "minecraft:candle",
-                "probability": 0.1
+                }
             },
-            "output_state": {
-                "name": "minecraft:flower_pot"
-            }
-          },
-          {
-            "input_predicate": {
-                "predicate_type": "minecraft:random_block_match",
-                "block": "minecraft:candle",
-                "probability": 0.1
+            {
+                "input_predicate": {
+                    "predicate_type": "minecraft:random_block_match",
+                    "block": "minecraft:decorated_pot",
+                    "probability": 0.9
+                },
+                "output_state": {
+                    "name": "minecraft:air"
+                }
             },
-            "output_state": {
-                "name": "minecraft:brown_mushroom"
-            }
-          },
-          {
-            "input_predicate": {
-                "predicate_type": "minecraft:random_block_match",
-                "block": "minecraft:candle",
-                "probability": 0.1
+            {
+                "block_entity_modifier": {
+                    "type": "minecraft:append_loot",
+                    "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
+                },
+                "input_predicate": {
+                    "predicate_type": "minecraft:blockstate_match",
+                    "block_state": {
+                        "name": "minecraft:chest",
+                        "states": {
+                            "minecraft:cardinal_direction": "north"
+                        }
+                    }
+                },
+                "output_state": {
+                    "name": "minecraft:chest",
+                    "states": {
+                        "minecraft:cardinal_direction": "north"
+                    }
+                }
             },
-            "output_state": {
-                "name": "minecraft:red_mushroom"
-            }
-          },
-          {
-            "input_predicate": {
-              "predicate_type": "minecraft:random_block_match",
-              "block": "minecraft:hanging_roots",
-              "probability": 0.97
+            {
+                "block_entity_modifier": {
+                    "type": "minecraft:append_loot",
+                    "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
+                },
+                "input_predicate": {
+                    "predicate_type": "minecraft:blockstate_match",
+                    "block_state": {
+                        "name": "minecraft:chest",
+                        "states": {
+                            "minecraft:cardinal_direction": "south"
+                        }
+                    }
+                },
+                "output_state": {
+                    "name": "minecraft:chest",
+                    "states": {
+                        "minecraft:cardinal_direction": "south"
+                    }
+                }
             },
-            "output_state": {
-              "name": "minecraft:air"
-            }
-          },
-          {
+            {
+                "block_entity_modifier": {
+                    "type": "minecraft:append_loot",
+                    "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
+                },
+                "input_predicate": {
+                    "predicate_type": "minecraft:blockstate_match",
+                    "block_state": {
+                        "name": "minecraft:chest",
+                        "states": {
+                            "minecraft:cardinal_direction": "east"
+                        }
+                    }
+                },
+                "output_state": {
+                    "name": "minecraft:chest",
+                    "states": {
+                        "minecraft:cardinal_direction": "east"
+                    }
+                }
+            },
+            {
+                "block_entity_modifier": {
+                    "type": "minecraft:append_loot",
+                    "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
+                },
+                "input_predicate": {
+                    "predicate_type": "minecraft:blockstate_match",
+                    "block_state": {
+                        "name": "minecraft:chest",
+                        "states": {
+                            "minecraft:cardinal_direction": "west"
+                        }
+                    }
+                },
+                "output_state": {
+                    "name": "minecraft:chest",
+                    "states": {
+                        "minecraft:cardinal_direction": "west"
+                    }
+                }
+            },
+            {
+                "block_entity_modifier": {
+                    "type": "minecraft:append_loot",
+                    "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
+                },
+                "input_predicate": {
+                    "predicate_type": "minecraft:blockstate_match",
+                    "block_state": {
+                        "name": "minecraft:trapped_chest",
+                        "states": {
+                            "minecraft:cardinal_direction": "west"
+                        }
+                    }
+                },
+                "output_state": {
+                    "name": "minecraft:trapped_chest",
+                    "states": {
+                        "minecraft:cardinal_direction": "west"
+                    }
+                }
+            },
+            {
+                "block_entity_modifier": {
+                    "type": "minecraft:append_loot",
+                    "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
+                },
+                "input_predicate": {
+                    "predicate_type": "minecraft:blockstate_match",
+                    "block_state": {
+                        "name": "minecraft:trapped_chest",
+                        "states": {
+                            "minecraft:cardinal_direction": "east"
+                        }
+                    }
+                },
+                "output_state": {
+                    "name": "minecraft:trapped_chest",
+                    "states": {
+                        "minecraft:cardinal_direction": "east"
+                    }
+                }
+            },
+            {
+                "block_entity_modifier": {
+                    "type": "minecraft:append_loot",
+                    "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
+                },
+                "input_predicate": {
+                    "predicate_type": "minecraft:blockstate_match",
+                    "block_state": {
+                        "name": "minecraft:trapped_chest",
+                        "states": {
+                            "minecraft:cardinal_direction": "north"
+                        }
+                    }
+                },
+                "output_state": {
+                    "name": "minecraft:trapped_chest",
+                    "states": {
+                        "minecraft:cardinal_direction": "north"
+                    }
+                }
+            },
+            {
+                "block_entity_modifier": {
+                    "type": "minecraft:append_loot",
+                    "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
+                },
+                "input_predicate": {
+                    "predicate_type": "minecraft:blockstate_match",
+                    "block_state": {
+                        "name": "minecraft:trapped_chest",
+                        "states": {
+                            "minecraft:cardinal_direction": "south"
+                        }
+                    }
+                },
+                "output_state": {
+                    "name": "minecraft:trapped_chest",
+                    "states": {
+                        "minecraft:cardinal_direction": "south"
+                    }
+                }
+            },
+            {
             "input_predicate": {
                 "predicate_type": "minecraft:random_block_match",
                 "block": "minecraft:decorated_pot",
                 "probability": 0.9
             },
             "output_state": {
-                "name": "minecraft:air"
-            }
-          },
-          {
+                "name": "minecraft:decorated_pot"
+            },
             "block_entity_modifier": {
                 "type": "minecraft:append_loot",
-                "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
-            },
-            "input_predicate": {
-                "predicate_type": "minecraft:blockstate_match",
-                "block_state": {
-                    "name": "minecraft:chest",
-                    "states": {
-                        "minecraft:cardinal_direction": "north"
-                    }
-                }
-            },
-            "output_state": {
-                "name": "minecraft:chest",
-                "states": {
-                    "minecraft:cardinal_direction": "north"
-                }
+                "loot_table": "loot_tables/chests/ancient_crypt_pots.json"
             }
-        },
-        {
-            "block_entity_modifier": {
-                "type": "minecraft:append_loot",
-                "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
             },
-            "input_predicate": {
+            {
+                "input_predicate": {
                 "predicate_type": "minecraft:blockstate_match",
-                "block_state": {
-                    "name": "minecraft:chest",
-                    "states": {
-                        "minecraft:cardinal_direction": "south"
+                    "block_state": {
+                        "name": "minecraft:dispenser",
+                        "states": {
+                            "facing_direction": 0
+                        }
                     }
-                }
-            },
-            "output_state": {
-                "name": "minecraft:chest",
-                "states": {
-                    "minecraft:cardinal_direction": "south"
-                }
-            }
-        },
-        {
-            "block_entity_modifier": {
-                "type": "minecraft:append_loot",
-                "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
-            },
-            "input_predicate": {
-                "predicate_type": "minecraft:blockstate_match",
-                "block_state": {
-                    "name": "minecraft:chest",
-                    "states": {
-                        "minecraft:cardinal_direction": "east"
-                    }
-                }
-            },
-            "output_state": {
-                "name": "minecraft:chest",
-                "states": {
-                    "minecraft:cardinal_direction": "east"
-                }
-            }
-        },
-        {
-            "block_entity_modifier": {
-                "type": "minecraft:append_loot",
-                "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
-            },
-            "input_predicate": {
-                "predicate_type": "minecraft:blockstate_match",
-                "block_state": {
-                    "name": "minecraft:chest",
-                    "states": {
-                        "minecraft:cardinal_direction": "west"
-                    }
-                }
-            },
-            "output_state": {
-                "name": "minecraft:chest",
-                "states": {
-                    "minecraft:cardinal_direction": "west"
-                }
-            }
-        },
-        {
-            "block_entity_modifier": {
-                "type": "minecraft:append_loot",
-                "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
-            },
-            "input_predicate": {
-                "predicate_type": "minecraft:blockstate_match",
-                "block_state": {
-                    "name": "minecraft:trapped_chest",
-                    "states": {
-                        "minecraft:cardinal_direction": "west"
-                    }
-                }
-            },
-            "output_state": {
-                "name": "minecraft:trapped_chest",
-                "states": {
-                    "minecraft:cardinal_direction": "west"
-                }
-            }
-        },
-        {
-            "block_entity_modifier": {
-                "type": "minecraft:append_loot",
-                "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
-            },
-            "input_predicate": {
-                "predicate_type": "minecraft:blockstate_match",
-                "block_state": {
-                    "name": "minecraft:trapped_chest",
-                    "states": {
-                        "minecraft:cardinal_direction": "east"
-                    }
-                }
-            },
-            "output_state": {
-                "name": "minecraft:trapped_chest",
-                "states": {
-                    "minecraft:cardinal_direction": "east"
-                }
-            }
-        },
-        {
-            "block_entity_modifier": {
-                "type": "minecraft:append_loot",
-                "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
-            },
-            "input_predicate": {
-                "predicate_type": "minecraft:blockstate_match",
-                "block_state": {
-                    "name": "minecraft:trapped_chest",
-                    "states": {
-                        "minecraft:cardinal_direction": "north"
-                    }
-                }
-            },
-            "output_state": {
-                "name": "minecraft:trapped_chest",
-                "states": {
-                    "minecraft:cardinal_direction": "north"
-                }
-            }
-        },
-        {
-            "block_entity_modifier": {
-                "type": "minecraft:append_loot",
-                "loot_table": "loot_tables/chests/ancient_crypt_chests.json"
-            },
-            "input_predicate": {
-                "predicate_type": "minecraft:blockstate_match",
-                "block_state": {
-                    "name": "minecraft:trapped_chest",
-                    "states": {
-                        "minecraft:cardinal_direction": "south"
-                    }
-                }
-            },
-            "output_state": {
-                "name": "minecraft:trapped_chest",
-                "states": {
-                    "minecraft:cardinal_direction": "south"
-                }
-            }
-        },
-        {
-          "input_predicate": {
-            "predicate_type": "minecraft:random_block_match",
-            "block": "minecraft:decorated_pot",
-            "probability": 0.9
-          },
-          "output_state": {
-            "name": "minecraft:decorated_pot"
-          },
-          "block_entity_modifier": {
-            "type": "minecraft:append_loot",
-            "loot_table": "loot_tables/chests/ancient_crypt_pots.json"
-          }
-        },
-        {
-            "input_predicate": {
-            "predicate_type": "minecraft:blockstate_match",
-                "block_state": {
+                },
+                "output_state": {
                     "name": "minecraft:dispenser",
-                    "states": {
+                    "states":{
                         "facing_direction": 0
                     }
+                },
+                "block_entity_modifier": {
+                    "type": "minecraft:append_loot",
+                    "loot_table": "loot_tables/chests/ancient_crypt_dispensers.json"
                 }
             },
-            "output_state": {
-                "name": "minecraft:dispenser",
-                "states":{
-                    "facing_direction": 0
-                }
-            },
-            "block_entity_modifier": {
-                "type": "minecraft:append_loot",
-                "loot_table": "loot_tables/chests/ancient_crypt_dispensers.json"
-            }
-        },
-        {
-            "input_predicate": {
-            "predicate_type": "minecraft:blockstate_match",
-                "block_state": {
+            {
+                "input_predicate": {
+                "predicate_type": "minecraft:blockstate_match",
+                    "block_state": {
+                        "name": "minecraft:dispenser",
+                        "states": {
+                            "facing_direction": 1
+                        }
+                    }
+                },
+                "output_state": {
                     "name": "minecraft:dispenser",
-                    "states": {
+                    "states":{
                         "facing_direction": 1
                     }
+                },
+                "block_entity_modifier": {
+                    "type": "minecraft:append_loot",
+                    "loot_table": "loot_tables/chests/ancient_crypt_dispensers.json"
                 }
             },
-            "output_state": {
-                "name": "minecraft:dispenser",
-                "states":{
-                    "facing_direction": 1
-                }
-            },
-            "block_entity_modifier": {
-                "type": "minecraft:append_loot",
-                "loot_table": "loot_tables/chests/ancient_crypt_dispensers.json"
-            }
-        },
-        {
-            "input_predicate": {
-            "predicate_type": "minecraft:blockstate_match",
-                "block_state": {
+            {
+                "input_predicate": {
+                "predicate_type": "minecraft:blockstate_match",
+                    "block_state": {
+                        "name": "minecraft:dispenser",
+                        "states": {
+                            "facing_direction": 2
+                        }
+                    }
+                },
+                "output_state": {
                     "name": "minecraft:dispenser",
-                    "states": {
+                    "states":{
                         "facing_direction": 2
                     }
+                },
+                "block_entity_modifier": {
+                    "type": "minecraft:append_loot",
+                    "loot_table": "loot_tables/chests/ancient_crypt_dispensers.json"
                 }
             },
-            "output_state": {
-                "name": "minecraft:dispenser",
-                "states":{
-                    "facing_direction": 2
-                }
-            },
-            "block_entity_modifier": {
-                "type": "minecraft:append_loot",
-                "loot_table": "loot_tables/chests/ancient_crypt_dispensers.json"
-            }
-        },
-        {
-            "input_predicate": {
-            "predicate_type": "minecraft:blockstate_match",
-                "block_state": {
+            {
+                "input_predicate": {
+                "predicate_type": "minecraft:blockstate_match",
+                    "block_state": {
+                        "name": "minecraft:dispenser",
+                        "states": {
+                            "facing_direction": 3
+                        }
+                    }
+                },
+                "output_state": {
                     "name": "minecraft:dispenser",
-                    "states": {
+                    "states":{
                         "facing_direction": 3
                     }
+                },
+                "block_entity_modifier": {
+                    "type": "minecraft:append_loot",
+                    "loot_table": "loot_tables/chests/ancient_crypt_dispensers.json"
                 }
             },
-            "output_state": {
-                "name": "minecraft:dispenser",
-                "states":{
-                    "facing_direction": 3
-                }
-            },
-            "block_entity_modifier": {
-                "type": "minecraft:append_loot",
-                "loot_table": "loot_tables/chests/ancient_crypt_dispensers.json"
-            }
-        },
-        {
-            "input_predicate": {
-            "predicate_type": "minecraft:blockstate_match",
-                "block_state": {
+            {
+                "input_predicate": {
+                "predicate_type": "minecraft:blockstate_match",
+                    "block_state": {
+                        "name": "minecraft:dispenser",
+                        "states": {
+                            "facing_direction": 4
+                        }
+                    }
+                },
+                "output_state": {
                     "name": "minecraft:dispenser",
-                    "states": {
+                    "states":{
                         "facing_direction": 4
                     }
+                },
+                "block_entity_modifier": {
+                    "type": "minecraft:append_loot",
+                    "loot_table": "loot_tables/chests/ancient_crypt_dispensers.json"
                 }
             },
-            "output_state": {
-                "name": "minecraft:dispenser",
-                "states":{
-                    "facing_direction": 4
-                }
-            },
-            "block_entity_modifier": {
-                "type": "minecraft:append_loot",
-                "loot_table": "loot_tables/chests/ancient_crypt_dispensers.json"
-            }
-        },
-        {
-            "input_predicate": {
-            "predicate_type": "minecraft:blockstate_match",
-                "block_state": {
+            {
+                "input_predicate": {
+                "predicate_type": "minecraft:blockstate_match",
+                    "block_state": {
+                        "name": "minecraft:dispenser",
+                        "states": {
+                            "facing_direction": 5
+                        }
+                    }
+                },
+                "output_state": {
                     "name": "minecraft:dispenser",
-                    "states": {
+                    "states":{
                         "facing_direction": 5
                     }
+                },
+                "block_entity_modifier": {
+                    "type": "minecraft:append_loot",
+                    "loot_table": "loot_tables/chests/ancient_crypt_dispensers.json"
                 }
-            },
-            "output_state": {
-                "name": "minecraft:dispenser",
-                "states":{
-                    "facing_direction": 5
-                }
-            },
-            "block_entity_modifier": {
-                "type": "minecraft:append_loot",
-                "loot_table": "loot_tables/chests/ancient_crypt_dispensers.json"
             }
-          }
         ]
       }
     ]

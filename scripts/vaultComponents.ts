@@ -18,7 +18,7 @@ export class vaultComponent implements BlockCustomComponent {
         const player = arg.player;
         if (!player) return;
 
-        const { lootTable, keyItem, maxDrops } = params.params;
+        const { lootTable, keyItem, minDrops, maxDrops } = params.params;
         const { dimension, block } = arg;
         const pos = block.location;
         const key = vaultKey(dimension, pos);
@@ -34,7 +34,7 @@ export class vaultComponent implements BlockCustomComponent {
         //mark immediately so spam-clicking can't open it twice
         player.setDynamicProperty(key, true);
 
-        const count = getRandomInt(1, maxDrops);
+        const count = getRandomInt(minDrops, maxDrops);
         spawnLoot(dimension, pos, lootTable, count);
     }
 }
