@@ -55,7 +55,7 @@ var vaultComponent = class {
   onPlayerInteract(arg, params) {
     const player = arg.player;
     if (!player) return;
-    const { lootTable } = params.params;
+    const { lootTable, keyItem, maxDrops } = params.params;
     const { dimension, block } = arg;
     const pos = block.location;
     const key = vaultKey(dimension, pos);
@@ -63,9 +63,9 @@ var vaultComponent = class {
       player.onScreenDisplay.setActionBar("\xA77You've already opened this vault.");
       return;
     }
-    if (!consumeKey(player)) return;
+    if (!consumeKey(player, keyItem)) return;
     player.setDynamicProperty(key, true);
-    const count = getRandomInt(1, 5);
+    const count = getRandomInt(1, maxDrops);
     spawnLoot(dimension, pos, lootTable, count);
   }
 };
@@ -85,13 +85,13 @@ function spawnLoot(dimension, pos, lootTable, remaining) {
     spawnLoot(dimension, pos, lootTable, remaining - 1);
   }, 20);
 }
-function consumeKey(player) {
+function consumeKey(player, key) {
   const equippable = player.getComponent("minecraft:equippable");
   if (!equippable) return false;
   for (const slotId of [EquipmentSlot.Mainhand, EquipmentSlot.Offhand]) {
     const slot = equippable.getEquipmentSlot(slotId);
     const item = slot.getItem();
-    if (item?.typeId === "minecraft:trial_key") {
+    if (item?.typeId === key) {
       if (item.amount > 1) {
         item.amount--;
         slot.setItem(item);

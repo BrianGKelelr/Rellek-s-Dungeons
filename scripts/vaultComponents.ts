@@ -18,7 +18,7 @@ export class vaultComponent implements BlockCustomComponent {
         const player = arg.player;
         if (!player) return;
 
-        const { lootTable } = params.params as { lootTable: string };
+        const { lootTable, keyItem, maxDrops } = params.params;
         const { dimension, block } = arg;
         const pos = block.location;
         const key = vaultKey(dimension, pos);
@@ -29,12 +29,12 @@ export class vaultComponent implements BlockCustomComponent {
             return;
         }
 
-        if (!consumeKey(player)) return;
+        if (!consumeKey(player, keyItem)) return;
 
         //mark immediately so spam-clicking can't open it twice
         player.setDynamicProperty(key, true);
 
-        const count = getRandomInt(1, 5);
+        const count = getRandomInt(1, maxDrops);
         spawnLoot(dimension, pos, lootTable, count);
     }
 }
@@ -58,14 +58,14 @@ function spawnLoot(dimension: Dimension, pos: Vector3, lootTable: string, remain
     }, 20);
 }
 
-function consumeKey(player: Player): boolean {
+function consumeKey(player: Player, key: string): boolean {
     const equippable = player.getComponent("minecraft:equippable");
     if (!equippable) return false;
 
     for (const slotId of [EquipmentSlot.Mainhand, EquipmentSlot.Offhand]) {
         const slot = equippable.getEquipmentSlot(slotId);
         const item = slot.getItem(); //undefined if empty
-        if (item?.typeId === "minecraft:trial_key") {
+        if (item?.typeId === key) {
             if (item.amount > 1) {
                 item.amount--;
                 slot.setItem(item);
