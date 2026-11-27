@@ -26,7 +26,7 @@
       "minecraft:destructible_by_explosion": { "explosion_resistance": 1200 },
       "minecraft:light_emission": 0,
       "relleks_dungeons:vaultComponent": {
-        "lootTable" : "chests/ancient_crypt_pots",
+        "lootTable" : "chests/ancient_crypt_vault",
         "keyItem" : "minecraft:trial_key",
         "maxDrops" : 5
       }
