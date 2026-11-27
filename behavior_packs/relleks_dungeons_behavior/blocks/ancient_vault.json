@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.110",
+  "minecraft:block": {
+    "description": {
+      "identifier": "relleks_dungeons:ancient_vault",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:loot": "loot_tables/blocks/nothing.json",
+      "minecraft:geometry": "",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "",
+          "render_method": "alpha_test",
+          "ambient_occlusion": true,
+          "face_dimming": true
+        }
+      },
+      "minecraft:collision_box": { "origin": [-7, 0, -7], "size": [14, 8, 14] },
+      "minecraft:selection_box": { "origin": [-7, 0, -7], "size": [14, 8, 14] },
+      "minecraft:light_dampening": 0,
+      "minecraft:friction": 0.4,
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 20 },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 1200 },
+      "minecraft:light_emission": 0,
+      "relleks_dungeons:vaultComponent": {
+        "lootTable" : "chests/ancient_crypt_pots"
+      }
+    }
+  }
+}

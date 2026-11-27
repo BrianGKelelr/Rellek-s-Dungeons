@@ -1,3 +1,6 @@
+// ct:/main.js
+import { system as system2 } from "@minecraft/server";
+
 // ct:./boss_ancient_behavior
 import { world, BlockPermutation } from "@minecraft/server";
 var TARGET_MOB_ID = "relleks_dungeons:boss_ancient";
@@ -39,3 +42,72 @@ function getRandomPosition(blockLocation) {
     z: blockLocation.z + Math.floor(Math.random() * 4) - 2
   };
 }
+
+// ct:./vaultComponents
+import {
+  EquipmentSlot,
+  system
+} from "@minecraft/server";
+var vaultComponent = class {
+  constructor() {
+    this.onPlayerInteract = this.onPlayerInteract.bind(this);
+  }
+  onPlayerInteract(arg, params) {
+    const player = arg.player;
+    if (!player) return;
+    const { lootTable } = params.params;
+    const { dimension, block } = arg;
+    const pos = block.location;
+    const key = vaultKey(dimension, pos);
+    if (player.getDynamicProperty(key) === true) {
+      player.onScreenDisplay.setActionBar("\xA77You've already opened this vault.");
+      return;
+    }
+    if (!consumeKey(player)) return;
+    player.setDynamicProperty(key, true);
+    const count = getRandomInt(1, 5);
+    spawnLoot(dimension, pos, lootTable, count);
+  }
+};
+function vaultKey(dimension, pos) {
+  return `vault:${dimension.id}:${pos.x},${pos.y},${pos.z}`;
+}
+function spawnLoot(dimension, pos, lootTable, remaining) {
+  if (remaining <= 0) return;
+  system.runTimeout(() => {
+    try {
+      dimension.runCommand(
+        `loot spawn ${pos.x + 0.5} ${pos.y + 1} ${pos.z + 0.5} loot "${lootTable}"`
+      );
+    } catch (e) {
+      return;
+    }
+    spawnLoot(dimension, pos, lootTable, remaining - 1);
+  }, 20);
+}
+function consumeKey(player) {
+  const equippable = player.getComponent("minecraft:equippable");
+  if (!equippable) return false;
+  for (const slotId of [EquipmentSlot.Mainhand, EquipmentSlot.Offhand]) {
+    const slot = equippable.getEquipmentSlot(slotId);
+    const item = slot.getItem();
+    if (item?.typeId === "minecraft:trial_key") {
+      if (item.amount > 1) {
+        item.amount--;
+        slot.setItem(item);
+      } else {
+        slot.setItem(void 0);
+      }
+      return true;
+    }
+  }
+  return false;
+}
+function getRandomInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// ct:/main.js
+system2.beforeEvents.startup.subscribe((initEvent) => {
+  initEvent.blockComponentRegistry.registerCustomComponent("relleks_dungeons:vaultComponent", new vaultComponent());
+});
